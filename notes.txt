@@ -1,0 +1,35 @@
+https://gemini.google.com/app/45fd854e6508186c
+
+1. in spring mvc, the name of handlermappers are 
+
+BeanNameUrlHandlerMapping, 
+SimpleUrlHandlerMapping, 
+ControllerClassNameHandlerMapping,
+
+2. in spring webflux, the name of handlermapper is 
+GatewayHandlerMapping
+RoutePredicateHandlerMapping 
+
+and all of them implements HandlerMapping interface
+
+
+In traditonal spring mvc we define routes in @controller class, and once a request is made
+dispatcher servlet uses the handlermappers to find the correct method to call
+
+In newer spring mvc.fn we define routes using RouterFunction like this,
+ @Bean
+    public RouterFunction<ServerResponse> route(RouteLocatorBuilder builder) {
+        return builder.routes.route(RequestPredicates.GET("/hello"),
+                this::handleHelloRequest).build();
+    }
+where handleHelloRequest is the handler method
+
+In webflux we define routes using RouteLocator like this
+@Bean
+public RouteLocator routeConfig(RouteLocatorBuilder builder) {
+    return builder.routes()
+        .route(p -> p.path("/accounts").and().after(ZonedDateTime.parse("2023-12-06T19:03:47.789-05:00[America/New_York]")))
+        .uri("http://example.com"))
+        .build();
+}
+when request comes handlremapping matches the routes and then sends to the handler
